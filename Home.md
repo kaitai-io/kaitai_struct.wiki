@@ -1,3 +1,3 @@
 ## Documentation
 
-* [[Kaitai stream API]]
+* [[Kaitai Struct stream API]]
