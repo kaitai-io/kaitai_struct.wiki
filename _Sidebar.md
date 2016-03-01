@@ -1,7 +1,5 @@
 [[Home]]
 
-***
-
 [[Language reference]]
 
 * [[File description]]
