@@ -7,5 +7,6 @@
 * [[Attribute description]]
   * [[Primitive data types]]
 * [[Instance description]]
+* [[Expressions]]
 
 [[Kaitai Struct stream API]]
