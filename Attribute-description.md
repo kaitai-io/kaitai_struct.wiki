@@ -18,7 +18,26 @@
 
 ## repeat
 
+* Contents: `expr` or `eos`
+* Purpose: designate repeated attribute in a structure;
+  * if `repeat: expr` is used, then attribute is repeated the number of times specified in `repeat-expr` key;
+  * if `repeat: eos` is used, then attribute is repeated until the end of current stream
+* Influences: attribute would be read as array / list / sequence, executing parsing code multiple times
+* Mandatory: no
+
 ## repeat-expr
+
+* Contents: [[expression|expressions]]
+* Purpose: specify number of repetitions for repeated attribute
+* Influences: number of times attribute is parsed
+* Mandatory: yes, if `repeat: expr`
+
+## if
+
+* Contents: [[expression|expressions]]
+* Purpose: mark the attribute as optional
+* Influences: attribute would be parsed only if condition specified in `if` key evaluates (in runtime) to true 
+* Mandatory: no
 
 # Attributes that depend on type
 
