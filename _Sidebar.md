@@ -2,11 +2,12 @@
 
 [[Language reference]]
 
-* [[File description]]
-* [[Type description]]
-* [[Attribute description]]
+* [[Files|File description]]
+* [[Types|Type description]]
+* [[Attributes|Attribute description]]
   * [[Primitive data types]]
-* [[Instance description]]
+* [[Instances|Instance description]]
+* [[Enums|Enum description]]
 * [[Expressions]]
 
 [[Kaitai Struct stream API]]
