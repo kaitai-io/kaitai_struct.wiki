@@ -24,3 +24,10 @@ Type description is a map of strings (keys) to various values.
 * Purpose: description of data that lies outside of normal sequential parsing flow (for example, that requires seeking somewhere in the file) or just needs to be loaded only by special request
 * Influences: would be translated into distinct methods (that read desired data on demand) in current class
 * Mandatory: no
+
+#### enums
+
+* Contents: map of strings to [[enum description]]
+* Purpose: allow to set up named enums: essentially a mapping between integer constants to some symbolic names; these enums can be used in integer fields using [[enum|attribute description#enum]], thus converting it from simple integer field into a proper enum constant
+* Influences: would be represented as enum-like construct (or closest equivalent, if target language doesn't support enums) in current class
+* Mandatory: no
