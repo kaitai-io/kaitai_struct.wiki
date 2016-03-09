@@ -10,4 +10,11 @@
 * [[Enums|Enum description]]
 * [[Expressions]]
 
+Target-specific notes
+
+* [[Java]]
+* [[JavaScript]]
+* [[Python]]
+* [[Ruby]]
+
 [[Kaitai Struct stream API]]
