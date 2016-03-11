@@ -27,14 +27,14 @@
 
 ## repeat-expr
 
-* Contents: [[expression|expressions]]
+* Contents: [[expression|expressions]], expected to be of integer type
 * Purpose: specify number of repetitions for repeated attribute
 * Influences: number of times attribute is parsed
 * Mandatory: yes, if `repeat: expr`
 
 ## if
 
-* Contents: [[expression|expressions]]
+* Contents: [[expression|expressions]], expected to be of boolean type
 * Purpose: mark the attribute as optional
 * Influences: attribute would be parsed only if condition specified in `if` key evaluates (in runtime) to true 
 * Mandatory: no
@@ -43,15 +43,42 @@
 
 ## No type specified
 
-If there's no type specified, attribute will be read just as a sequence of bytes from a stream. Thus, one has to decide on how many bytes to read? There are two ways:
+If there's no type specified, attribute will be read just as a sequence of bytes from a stream. Thus, one has to decide on how many bytes to read. There are two ways:
 
-* Specify amount of bytes to read in `size` key. One can specify an integer constant or an [[expression|expressions]] in this field (for example, if the number of bytes to read depends on some other attribute)
+* Specify amount of bytes to read in `size` key. One can specify an integer constant or an [[expression|expressions]] in this field (for example, if the number of bytes to read depends on some other attribute).
 * Set `size-eos: true`, thus ordering to read all the bytes till the end of current stream.
+
+### size
+
+### size-eos
 
 ## `u*`, `s*`
 
+These specify primitive integer types. No additional attributes required / allowed.
+
 ## `str`
 
+Specifies a fixed-length string, i.e. first it reads a designated number of bytes, then it tries to convert bytes to characters using a specified encoding. There are 2 ways to specify amount of data to read:
+
+* Specify number of bytes to read directly in `size` key. One can specify an integer constant or an [[expression|expressions]] in this field (for example, if the number of bytes to read depends on some other attribute).
+* Set `size-eos: true`, thus ordering to read all the bytes till the end of current stream.
+
+### size
+
+### size-eos
+
+### encoding
+
 ## `strz`
+
+Specifies parsing a string until a `terminator` byte (i.e. C-style strings terminated with `0`).
+
+### terminator
+
+### consume
+
+### include
+
+### eos-error
 
 ## User-specified types
