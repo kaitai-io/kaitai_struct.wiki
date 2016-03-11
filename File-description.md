@@ -11,7 +11,7 @@ Example:
 ```
 meta:
   id: foo_arc
-  file_extension:
+  file-extension:
     - fooarc
     - fooarcz
   endian: le
@@ -25,7 +25,7 @@ meta:
 * Influences: it would be converted to suit general formatting rules of a language and used as the name of class
 * Mandatory: yes
 
-#### file_extension
+#### file-extension
 
 * Contents: a string or an array of strings
 * Purpose: roughly identify which files can be parsed with this format by filename extension
