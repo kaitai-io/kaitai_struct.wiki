@@ -6,7 +6,7 @@ Generally, integer type specification follows this pattern: `([us])(1|2|4|8)(le|
 
 * First letter — `u` or `s` — specifies either unsigned or signed integer respectively
 * Second group — `1`, `2`, `4` or `8` — specifies width of an integer in bytes
-* Third group — `le` or `be` — specifies little-endian or big-endian encoding respectively; it can be omitted if default endianness specified in `meta.endianness` in [[file description]].
+* Third group — `le` or `be` — specifies little-endian or big-endian encoding respectively; it can be omitted if default endianness specified in [[meta.endian|file description#endian]] in file description.
 
 For the sake of completeness, here's the full table of available integer types:
 
