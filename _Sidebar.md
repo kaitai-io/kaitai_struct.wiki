@@ -18,3 +18,5 @@ Target-specific notes
 * [[Ruby]]
 
 [[Kaitai Struct stream API]]
+
+[[FAQ]]
