@@ -35,6 +35,10 @@ All these tools are advanced hex editors with some sort of *template language*, 
 
 ### ... [Preon]?
 
-TODO
+* Both Preon and KS are declarative
+* Preon is Java-only library, KS is a cross-language tool
+* Preon's data structure definitions are done as annotations inside `.java` source files, KS keeps structure definitions in separate `.ksy` file
+* Preon interpetes data structure annotations in runtime, KS compiles `.ksy` into regular `.java` files first, then they're compiled normally by Java compiler as part of the project
+* Preon supports unaligned bit streams, KS does not (yet)
 
 [Preon]: https://github.com/preon/preon
