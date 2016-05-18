@@ -1,3 +1,19 @@
+## Usage patterns
+
+Parsing a structure directly from a local file:
+
+```java
+AnExampleClass.fromFile("an_example.data")
+```
+
+Parsing a structure from a byte array (`byte[]`):
+
+```java
+new AnExampleClass(new KaitaiStream(byteArray))
+```
+
+Note that parsing from non-seekable streams (i.e. [FileInputStream](https://docs.oracle.com/javase/7/docs/api/java/io/FileInputStream.html), [BufferedInputStream](https://docs.oracle.com/javase/7/docs/api/java/io/BufferedInputStream.html), etc) is not supported and probably won't be supported, as a lot of parsing functionality in KS relies on seek support.
+
 ## Runtime library
 
 Following most other runtimes example, everything revolves around two basic classes:
@@ -5,11 +21,17 @@ Following most other runtimes example, everything revolves around two basic clas
 * KaitaiStruct — a common superclass for all classes that represent user types in KS. Java implementation is very limited and basically only keeps `_io` member of type KaitaiStream and provides a getter for it.
 * KaitaiStream — a useful abstraction of seekable input stream that can be read with [[Kaitai Struct stream API]] (i.e. methods like `readU4le()`. Internally, it uses either a [ByteArrayInputStream] or [RandomAccessFile] to read either a in-memory byte buffer or a local file.
 
-## Types
+## Naming
 
 KS tries to follow mandatory and recommended Java practices as close as possible.
 
-All user types are mapped 1-to-1 to relevant Java classes. Class names would be represented in upper camel case (i.e. `an_example_class` => `AnExampleClass`). Nested types are mapped to nested classes, i.e. for nested types like this:
+Class names would be represented in upper camel case (i.e. `an_example_class` => `AnExampleClass`).
+
+All attributes and instance names use lower camel case (i.e. `an_example_attribute` => `anExampleAttribute`).
+
+## Types
+
+All user types are mapped 1-to-1 to relevant Java classes. Nested types are mapped to nested classes, i.e. for nested types like this:
 
 ```yaml
 meta:
@@ -34,7 +56,7 @@ public class Parent extends KaitaiStruct {
 }    
 ```
 
-Every generated class will have 3 constructors and a static factory method:
+Every generated class will have 3 constructors and a static factory method (plus a private `_parse()` method that is invoked from all the constructors to do actual parsing):
 
 ```java
 public AnExampleClass(KaitaiStream _io)
@@ -43,13 +65,17 @@ public AnExampleClass(KaitaiStream _io, KaitaiStruct _parent, AnExampleClass _ro
 public static AnExampleClass fromFile(String fileName)
 ```
 
-Most straightforward end-users
+## Attributes
 
-## Attributes and instances
+Attribute parsing is done in `_parse()` method which is typically invoked from a constructor. All parsed attributes are stored as private member variables.
 
-All attributes and instance names use lower camel case (i.e. `an_example_attribute` => `anExampleAttribute`). For all attributes, a relevant getter method will be generated, so an attribute can be accessed outside of class like `classInstance.anExampleAttribute()`.
+For all attributes, a relevant getter method will be generated, so an attribute can be accessed outside of class like `classInstance.anExampleAttribute()`.
 
 ## Instances
+
+TODO
+
+## Enums
 
 TODO
 
@@ -77,17 +103,13 @@ The overall primitive type mapping goes as follows:
 | `s8`          | long      | Long    |
 | `str`, `strz` | String    | String  |
 
+### String encoding
+
+Encoding a stream of bytes into a `String` is done with the standard Java API: [String method constructor](https://docs.oracle.com/javase/7/docs/api/java/lang/String.html#String(byte[],%20java.nio.charset.Charset))
+
 ## Array types
 
 All repetitions in Java are translated to `ArrayList<~>`
 
-## String encoding
-
-Encoding a stream of bytes into a `String` is done with the standard Java API: [String method constructor](https://docs.oracle.com/javase/7/docs/api/java/lang/String.html#String(byte[],%20java.nio.charset.Charset))
-
 [ByteArrayInputStream]: https://docs.oracle.com/javase/7/docs/api/java/io/ByteArrayInputStream.html
 [RandomAccessFile]: https://docs.oracle.com/javase/7/docs/api/java/io/RandomAccessFile.html
-
-## Enums
-
-TODO
