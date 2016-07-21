@@ -22,3 +22,21 @@ seq:
     type: u2
     enum: port
 ```
+
+Enum-mapped fields can be also used in [[expressions]]. One can compare it to enum constants, referencing it using *enum_name*`::`*enum_string* syntax:
+
+```yaml
+seq:
+  - id: http_version
+    type: u1
+    if: src_port == port::http
+```
+
+or one can convert them back into an integer, for example:
+
+```yaml
+seq:
+  - id: field_for_privileged_port
+    type: u1
+    if: src_port.to_i < 1024
+```
