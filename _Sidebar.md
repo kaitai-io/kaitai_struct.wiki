@@ -6,6 +6,7 @@
 * [[Types|Type description]]
 * [[Attributes|Attribute description]]
   * [[Primitive data types]]
+  * [[Processing binary data]]
 * [[Instances|Instance description]]
 * [[Enums|Enum description]]
 * [[Expressions]]
