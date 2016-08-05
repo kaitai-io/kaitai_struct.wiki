@@ -58,7 +58,14 @@ It is possible to apply some algorithmic processing to a byte buffer before acce
 
 ## `u*`, `s*`
 
-These specify primitive integer types. No additional attributes required / allowed.
+These specify primitive integer types. One can map an integer to some [[enum|enum description]] value with an `enum` attribute.
+
+### enum
+
+* Contents: name of existing `enum`
+* Purpose: apply mapping of parsed integer using a given enum dictionary into some sort of named constant
+* Influences: field data type becomes given enum
+* Mandatory: no
 
 ## `str`
 
