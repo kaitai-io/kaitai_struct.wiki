@@ -52,6 +52,10 @@ If there's no type specified, attribute will be read just as a sequence of bytes
 
 ### size-eos
 
+### process
+
+It is possible to apply some algorithmic processing to a byte buffer before accessing it. This can be done using  [[process|processing binary data]] attribute.
+
 ## `u*`, `s*`
 
 These specify primitive integer types. No additional attributes required / allowed.
