@@ -50,12 +50,14 @@ Basically, it's the same designation as used in the `type` clause in `.ksy` form
 
 There are 2 ways to read raw binary data as byte arrays:
 
-* `read_bytes_full` - reads all remaining bytes from a stream
 * `read_bytes(n)` - reads exactly *n* bytes from a stream; if there are less than *n* bytes read before hitting end-of-stream, then it reports an error
+* `read_bytes_full` - reads all remaining bytes from a stream
 
 ## Strings
 
-TODO
+* `read_str_eos(String encoding)`
+* `read_str_byte_limit(long len, String encoding)`
+* `read_strz(String encoding, int term, boolean includeTerm, boolean consumeTerm, boolean eosError)`
 
 # Processing
 
@@ -63,4 +65,5 @@ These methods implement `process: ...` functionality for attributes, which basic
 
 * `process_xor(data, key)`
   * *key* may be a single byte or a byte array; if the language doesn't allow 2 methods of the same name with different type signatures, it is preferred to implement 2 methods with distinct names: `process_xor_one` for single byte key and `process_xor_many` for byte array key
-* TODO
+* `process_rotate_left(data, amount, group_size)`
+* `process_zlib(data)`
