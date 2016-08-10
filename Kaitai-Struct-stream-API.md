@@ -63,6 +63,8 @@ There are 2 ways to read raw binary data as byte arrays:
 
 These methods implement `process: ...` functionality for attributes, which basically takes a byte array and transforms it into another byte array, performing some operation usually associated with compression / encoding / encryption / obfuscation algorithms. Sometimes extra parameters are passed to these algorithms.
 
+Note that generally these methods do not work with the stream, but get an in-memory buffer to work with, so they should be preferably implemented as `static` methods (or class methods, or the closest equivalent).
+
 * `process_xor(data, key)`
   * *key* may be a single byte or a byte array; if the language doesn't allow 2 methods of the same name with different type signatures, it is preferred to implement 2 methods with distinct names: `process_xor_one` for single byte key and `process_xor_many` for byte array key
 * `process_rotate_left(data, amount, group_size)`
