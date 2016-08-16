@@ -28,7 +28,7 @@ For example, given 3-byte key `[b0, b1, b2]` and input line `[x0, x1, x2, x3, x4
 Examples:
 
 * `process: xor(0xaa)` — XORs every byte with `0xaa`
-* `process: xor(7, 42)` — XORs every odd (1st, 3rd, 5th, ...) byte with `7`, and every even (2nd, 4th, 6th, ...) byte with `42`
+* `process: xor([7, 42])` — XORs every odd (1st, 3rd, 5th, ...) byte with `7`, and every even (2nd, 4th, 6th, ...) byte with `42`
 * `process: xor(key_buf)` — XORs bytes using a key stored in a field named `key_buf`
 
 ## rol(key), ror(key)
