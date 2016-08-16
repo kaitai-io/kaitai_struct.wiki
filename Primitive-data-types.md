@@ -27,6 +27,25 @@ For the sake of completeness, here's the full table of available integer types:
 | `s8le` |          64 |   Yes   |    Little    | -9223372036854775808 | 9223372036854775807  |
 | `s8be` |          64 |   Yes   |      Big     | -9223372036854775808 | 9223372036854775807  |
 
+## Floats
+
+Floating point number specification also follows the general pattern: `f(4|8)(le|be)`
+
+* First letter — `f` — specifies floating point type
+* Second group — `4` or `8` — specifies width of an integer in bytes
+* Third group — `le` or `be` — specifies little-endian or big-endian encoding respectively; it can be omitted if default endianness specified in [[meta.endian|file description#endian]] in file description.
+
+The general format of float follows [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point) standard.
+
+The full list of possible floating point type is thus:
+
+| `type` | Width, bits | [Endianness] | Mantissa bits | Exponents bits |
+|--------|-------------|--------------|---------------|----------------|
+| `f4be` |          32 |      Big     | 24            | 8              |
+| `f4le` |          32 |    Little    | 24            | 8              |
+| `f8be` |          64 |      Big     | 53            | 11             |
+| `f8le` |          64 |    Little    | 53            | 11             |
+
 ## Strings
 
 * `str`
