@@ -4,6 +4,13 @@
 
 Yes, pretty much. Kaitai Struct is not a runtime interpreter, but a compiler — thus it imposes no additional runtime performance penalty. Code that it generates is about as fast as one can write in a particular language to parse a certain data format.
 
+That said, note that Kaitai Struct is all about producing a clean API for parsing binary data. That means that general usage plan is:
+
+1. Create object (structure) in memory and parse stream into it
+2. Use it via API afterwards
+
+This pattern is generally a good fit for most applications, but for some types of workloads you might want a completely different approach: acting as soon as every particular chunk of data stream is parsed based on that chunk only. This calls for an event-based parsing model (i.e. you define some code that will be executed on each particular state of the parser) and thus, probably, you'll find that other tools like [parser combinators](https://en.wikipedia.org/wiki/Parser_combinator), finite-state machine generators or even plain [lexer/parser generators](https://en.wikipedia.org/wiki/Comparison_of_parser_generators) will suit that approach better than Kaitai Struct. In these cases, Kaitai Struct's approach "read-then-use" *might* be slower than event-based "read-and-act-simultaneously" approach.
+
 ### Is output of KS readable?
 
 Yes, Kaitai Struct compiler generates very human-readable files, which can be examined with naked eye, debugged if needed, etc. For example, reading a two-byte signed little-endian integer is usually translated into something like:
@@ -11,6 +18,10 @@ Yes, Kaitai Struct compiler generates very human-readable files, which can be ex
 ```java
 field = _io.readS2Le();
 ```
+
+### Does it support writing (generation, serialization) of structures into stream, or only reading (parsing, deserialization) of structures from the stream?
+
+So far Kaitai Struct focuses on reading (parsing) only. There are plans to support writing, but don't hold your breath for it — it's a pretty major change and it'll probably happen after 1.x.
 
 ## How does it compare to ...
 
