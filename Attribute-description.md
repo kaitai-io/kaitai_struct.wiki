@@ -22,6 +22,7 @@
 * Purpose: designate repeated attribute in a structure;
   * if `repeat: expr` is used, then attribute is repeated the number of times specified in `repeat-expr` key;
   * if `repeat: eos` is used, then attribute is repeated until the end of current stream
+  * if `repeat: until` is used, then attribute is repeated until given expression becomes true (one may use a reference to last parsed element in such expression)
 * Influences: attribute would be read as array / list / sequence, executing parsing code multiple times
 * Mandatory: no
 
@@ -31,6 +32,13 @@
 * Purpose: specify number of repetitions for repeated attribute
 * Influences: number of times attribute is parsed
 * Mandatory: yes, if `repeat: expr`
+
+## repeat-until
+
+* Contents: [[expression|expressions]], expected to be of boolean type
+* Purpose: specify expression that would be checked each time after an element of requested type is parsed; while expression is false (i.e. until it becomes true), more elements would be parsed and added to resulting array; one can use `_` in expression as a special variable that references last read element
+* Influences: number of times attribute is parsed
+* Mandatory: yes, if `repeat: until`
 
 ## if
 
