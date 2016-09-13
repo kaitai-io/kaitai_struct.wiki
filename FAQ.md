@@ -37,6 +37,14 @@ KS approaches from the other end: given some sort of existing (or planned) binar
 [Apache Avro]: https://avro.apache.org/
 [BSON]: http://bsonspec.org/
 
+### ... [Cap'N Proto]?
+
+Most of the arguments from the previous answer (for [Google Protocol Buffers], [ASN.1], [Apache Thrift], [Apache Avro], [BSON]) apply here as well. Cap'N Proto is not a tool for reading or writing arbitrary formats. Instead, it uses a couple of clever tricks to make serialization and deserialization more efficient (casting binary structures as blocks, not assigning individual fields), but, essentially, it emphasizes content, and offers very limited control over serialization format.
+
+In theory, [Cap'N Proto encoding scheme](https://capnproto.org/encoding.html) is well documented and can be implemented in .ksy to parse Cap'N Proto encoded messages.
+
+[Cap'N Proto]: https://capnproto.org/
+
 ### ... [GNU Bison], [Yacc], [Lex], [Flex], etc?
 
 All these tools actually work on parsing text (most usually, source code) using context-free grammars. The core problem they solve is ambiguity of whatever was read. For example, a single letter `a` might be part of string literal, part of an identifier, part of a tag name, etc. In most cases, parsers that they generate have a concept of *state* and a fairly complex ruleset to change states. On the other hand, binary files are usually structured in a non-ambiguous way: there's no need to do complex backtracking, re-interpreting everything in a different fashion just because we've encountered something near the end of the file. There's usually no *state* beyond the pointer in the stream and pointer the code that does parsing.
