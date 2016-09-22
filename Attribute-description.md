@@ -94,10 +94,37 @@ Specifies parsing a string until a `terminator` byte (i.e. C-style strings termi
 
 ### terminator
 
+* Contents: integer that represents terminating byte
+* Purpose: string reading will stop when this byte will be encountered
+* Influences: field data type becomes given enum
+* Mandatory: no, default is `0`
+
 ### consume
+
+* Contents: boolean
+* Purpose: specify if terminator byte should be "consumed" when reading - that is:
+  * if `consume` is true, stream pointer will point to the byte after the terminator byte
+  * if `consume` is false, stream pointer will point to the terminator byte itself
+* Influences: stream position after reading of string
+* Mandatory: no, default is `true`
 
 ### include
 
+* Contents: boolean
+* Purpose: specify if terminator byte should be considered a part of string read and thus appended to it
+* Influences: string parsed: if `true`, then resulting string would be 1 byte longer and that byte would be terminator byte
+* Mandatory: no, default is `false`
+
 ### eos-error
+
+* Contents: boolean
+* Purpose: allow ignoring of lack of terminator (disabling error reporting)
+* Influences:
+  * normally (if `eos-error` is `true`), reading a stream without encountering the terminator byte would result in end-of-stream exception being raised;
+  * if `eos-error` is `false`, string reading will stop successfully at: either:
+    * terminator being encountered, or
+    * end of stream is reached
+string parsed: if `true`, then resulting string would be 1 byte longer and that byte would be terminator byte
+* Mandatory: no, default is `true`
 
 ## User-specified types
