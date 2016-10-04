@@ -8,3 +8,4 @@
 ## Tutorials
 
 * [Reverse engineering visual novels 101](https://medium.com/@mnakamura1337/reverse-engineering-visual-novels-101-d0bc3bf7ab8) by Masumi Nakamura
+* [Reverse engineering visual novels 101, part 2](https://medium.com/@mnakamura1337/reverse-engineering-visual-novels-101-part-2-9258f547262a) by Masumi Nakamura
