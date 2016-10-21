@@ -9,6 +9,26 @@
 * Influences: used as variable / field name in target programming language
 * Mandatory: yes
 
+## contents
+
+* Contents: one of:
+  * a string in UTF-8 encoding
+  * an array of:
+    * integers in decimal representation
+    * integers in hexadecimal representation, starting with `0x`
+    * strings in UTF-8 encoding
+* Purpose: specify fixed contents that should be encountered by parser at this point
+* Influences: parser checks if specified content exists at a given point in stream; if everything matches, then parsing continues; if content in the stream doesn't match bytes specified in given `contents`, it will trigger a parsing exception, thus signalling that something went terribly wrong and it's meaningless to continue parsing.
+* Mandatory: no
+
+Examples:
+
+* `foo` — expect bytes `66 6f 6f`
+* `[foo, 0, A, 0xa, 42]` — expect bytes `66 6f 6f 00 41 0a 2a`
+* `[1, 0x55, '▒,3', 3]` — expect bytes `01 55 e2 96 92 2c 33 03`
+
+Note that you can use either JSON or YAML array syntax, and quotes are optional in YAML syntax.
+
 ## type
 
 * Contents: one of [[primitive data types]] or a [[user-specified type name|type description]]
