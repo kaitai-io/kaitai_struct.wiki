@@ -7,7 +7,7 @@ Things to check out and familiarize oneself with:
 * general .ksy structure, metadata
 * sequences and instances
 * primitive types
-* repetions
+* repetitions
 * user-defined types
 * enums
 * processing algorithms
