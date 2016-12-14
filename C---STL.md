@@ -54,6 +54,7 @@ if (!r->_is_null_bar()) {
     // `bar` is defined, use `bar` here
 } else {
     // `bar` is null because of failed `if` comparison
-    // note that accessing r->bar() will return some uninitialized value (i.e. random garbage)
+    // note that accessing r->bar() will return an uninitialized value
+    // (i.e. random garbage)
 }
 ```
