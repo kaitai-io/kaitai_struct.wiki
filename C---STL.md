@@ -30,3 +30,30 @@ There's no universal agreement on dealing with encodings in C++, so KS allows yo
 [MultiByteToWideChar]: https://msdn.microsoft.com/en-us/library/windows/desktop/dd319072.aspx
 [WideCharToMultiByte]: https://msdn.microsoft.com/en-us/library/windows/desktop/dd374130.aspx
 [ICU]: http://site.icu-project.org/
+
+## Null values
+
+In certain cases, namely when using `if` with an expression that will be false, a certain attribute won't be parsed. For example:
+
+```yaml
+seq:
+  - id: foo
+    type: u1
+  - id: bar
+    type: u1
+    if: foo == 42
+```
+
+If `foo` is not 42, then an unsigned 1-byte integer `bar` won't be parsed. By general convention, Kaitai Struct makes sure that `bar` is equal to a `null` value, to be able to distinguish such a situation (as opposed to having some value). However, it's not possible to do so for many primitive (non-reference) types in C++. In the example above, `bar` will have type `uint8_t`, and assigning `null` to it would just set it to 0, thus we won't be able to distinguish a situation when `bar` was read and we've got 0, and `bar` wasn't read.
+
+To work around this situation, Kaitai Struct generates special null checking methods for every attribute that can be null: `_is_null_ATTRIBUTE`, where `ATTRIBUTE` is the name of the attribute. Thus, the proper way to use such nullable values is something like:
+
+```cpp
+if (!r->_is_null_bar()) {
+    uint8_t bar = r->bar();
+    // `bar` is defined, use `bar` here
+} else {
+    // `bar` is null because of failed `if` comparison
+    // note that accessing r->bar() will return some uninitialized value (i.e. random garbage)
+}
+```
