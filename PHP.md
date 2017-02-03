@@ -50,5 +50,7 @@ if ($endianness === 1) {
 }
 echo "Entry point 0x" . dechex($entryPoint) . " (as int: $entryPoint)";
 OUT
+
+# Shows "Entry point 0x41b6e0 (as int: 4306656)"
 php bash-ep.php
 ```
