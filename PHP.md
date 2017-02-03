@@ -27,5 +27,5 @@ cat <<'OUT' > composer.json
     ]
 }
 OUT
-composer install
+composer install --prefer-source --no-dev
 ```
