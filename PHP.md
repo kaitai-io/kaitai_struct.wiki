@@ -1,0 +1,1 @@
+https://github.com/kaitai-io/kaitai_struct_php_runtime
