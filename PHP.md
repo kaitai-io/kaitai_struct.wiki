@@ -16,6 +16,7 @@ cd kaitai-test
 # Download Kaitai Struct Compiler, link can be found at http://kaitai.io/#download page
 
 curl -OL https://bintray.com/artifact/download/kaitai-io/universal/0.6/kaitai-struct-compiler-0.6.zip
+
 unzip kaitai-struct-compiler-0.6.zip
 
 cd kaitai-struct-compiler-0.6
@@ -30,6 +31,7 @@ kaitai-struct-compiler 0.6
 # Download and compile ELF file format - elf.ksy
 
 curl -OL https://raw.githubusercontent.com/kaitai-io/kaitai_struct_formats/master/executable/elf.ksy
+
 bin/kaitai-struct-compiler --target php --outdir my-elf-parser --php-namespace 'My\Elf\Parser' elf.ksy
 
 #################################
