@@ -25,25 +25,25 @@ cd kaitai-struct-compiler-0.6
 # Check version
 
 bin/kaitai-struct-compiler --version
-kaitai-struct-compiler 0.6
+# Shows kaitai-struct-compiler 0.6
 
 ################################################
 # Download and compile ELF file format - elf.ksy
 
 curl -OL https://raw.githubusercontent.com/kaitai-io/kaitai_struct_formats/master/executable/elf.ksy
 
-bin/kaitai-struct-compiler --target php --outdir my-elf-parser --php-namespace 'My\Elf\Parser' elf.ksy
+bin/kaitai-struct-compiler --target php --outdir my-elf-parser --php-namespace 'My\Parser' elf.ksy
 
 #################################
 # Check the result of compilation
 
 ls my-elf-parser
-Elf.php
+# Shows Elf.php
 
 ########################
 # Use the generated file
 
-cd my-elf-parse
+cd my-elf-parser
 
 # Install PHP runtime
 cat <<'OUT' > composer.json
@@ -71,15 +71,15 @@ require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/Elf.php';
 
 // Note: the same namespace is used as was used in command line (--php-namespace option).
-$elfFile = \My\Elf\Parser\Elf::fromFile('/usr/bin/bash');
+$elfFile = \My\Parser\Elf::fromFile('/usr/bin/bash');
 
 $entryPoint = $elfFile->header()->entryPoint();
 
 echo "Entry point 0x" . dechex($entryPoint) . " (as int: $entryPoint)";
 OUT
 
-# Shows "Entry point 0x41b6e0 (as int: 4306656)"
 php elf-parser.php
+# Shows "Entry point 0x41b6e0 (as int: 4306656)"
 ```
 
 ## 2. Independent usage as Composer's library  (not recommended approach)
@@ -123,6 +123,6 @@ if ($endianness === 1) {
 echo "Entry point 0x" . dechex($entryPoint) . " (as int: $entryPoint)";
 OUT
 
-# Shows "Entry point 0x41b6e0 (as int: 4306656)"
 php bash-ep.php
+# Shows "Entry point 0x41b6e0 (as int: 4306656)"
 ```
