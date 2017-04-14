@@ -1,1 +1,1 @@
-Please refer to [this page at new Kaitai Struct documentation site](http://doc.kaitai.io/ksy_reference.html#spec-type).
+Please refer to [this page at new Kaitai Struct documentation site](http://doc.kaitai.io/ksy_reference.html#ksy-file).
