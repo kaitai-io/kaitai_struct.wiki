@@ -1,1 +1,1 @@
-http://doc.kaitai.io/
+https://doc.kaitai.io/
